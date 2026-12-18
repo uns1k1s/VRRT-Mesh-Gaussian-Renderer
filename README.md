@@ -25,21 +25,31 @@ The previews show each shot in full. The original recordings are 2560 × 1440 at
 
 A panel moves back and forth in front of four reflective surfaces with different roughness values. [Download MP4](docs/media/videos/panel-a.mp4)
 
+https://github.com/user-attachments/assets/4aeca5f2-8b82-4c33-b121-76bb05a86b36
+
 ### Moving Panel · Allocated SPP
 
 A heatmap shows how the sample count varies from 0 to 16 per pixel as the panel moves. [Download MP4](docs/media/videos/count-b.mp4)
+
+https://github.com/user-attachments/assets/ccdc31f9-47e3-4f6e-a9f2-cc9748dd6e87
 
 ### Hybrid Garden
 
 The sun sets and a warm light moves across the garden, shifting the shadows of the cup and bell. [Download MP4](docs/media/videos/garden-a.mp4)
 
+https://github.com/user-attachments/assets/73969441-fe82-4aa7-a008-745c4c17b34d
+
 ### Bistro Exterior
 
 The camera rounds the street corner and looks back through the stone arch. [Download MP4](docs/media/videos/exterior-b.mp4)
 
+https://github.com/user-attachments/assets/de1ab3d0-4c72-4262-8e57-374aa31d13cb
+
 ### Bistro Interior
 
 Reflections shift across the glassware as the camera moves from the dining tables to the bar. [Download MP4](docs/media/videos/interior-a.mp4)
+
+https://github.com/user-attachments/assets/854230ce-0a4c-45ee-899b-078d702485ac
 
 ![Bistro Angel with a relightable Gaussian statue in a triangle mesh interior](docs/media/bistro-angel.png)
 
