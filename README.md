@@ -1,4 +1,4 @@
-# VRRT-MESH-GAUSSIAN-Renderer
+# VRRT-Mesh-Gaussian-Renderer
 
 A DirectX 12 renderer with Variable Rate Ray Tracing (VRRT) for triangle meshes and hybrid scenes with relightable Gaussian splats, plus a standalone 3D Gaussian Splatting viewer.
 
@@ -13,7 +13,7 @@ On **Windows x64** with a DXR-capable GPU, [set up the build tools](docs/Depende
 .\out\Release\FastVRRT.exe
 ```
 
-The built-in mesh demo runs without scene downloads. To load the cover scene, extract [demo.zip](https://github.com/uns1k1s/VRRT-MESH-GAUSSIAN-Renderer/releases/download/scenes-v1/demo.zip) into the project folder and launch again.
+The built-in mesh demo runs without scene downloads. To load the cover scene, extract [demo.zip](https://github.com/uns1k1s/VRRT-Mesh-Gaussian-Renderer/releases/download/scenes-v1/demo.zip) into the project folder and launch again.
 
 **Controls** · WASD to move · Space / Ctrl to rise or descend · Shift to move faster · Tab for the panel · F2 for the editor
 
@@ -76,7 +76,7 @@ https://github.com/user-attachments/assets/854230ce-0a4c-45ee-899b-078d702485ac
 | --- | --- |
 | `demo` | Generated mesh geometry. |
 | `hybrid-demo`, `hybrid-demo-b` | `demo.zip` supplies the angel, teapot and `uvs/kloofendal_1k.hdr`. The second layout uses the same files. |
-| `hybrid-garden` | Extract `demo.zip` and [garden.zip](https://github.com/uns1k1s/VRRT-MESH-GAUSSIAN-Renderer/releases/download/scenes-v1/garden.zip) into the project folder. The garden and its 13 props contain 2,430,463 splats across 14 GLBs. |
+| `hybrid-garden` | Extract `demo.zip` and [garden.zip](https://github.com/uns1k1s/VRRT-Mesh-Gaussian-Renderer/releases/download/scenes-v1/garden.zip) into the project folder. The garden and its 13 props contain 2,430,463 splats across 14 GLBs. |
 | `bistro-exterior`, `bistro-interior`, `bistro-angel` | Separate prepared Bistro scene files. The Angel variant also uses `angel.glb` from the demo. |
 | `moving-panel` | Separate prepared Intel New Sponza scene and environment. |
 | `truck` | Your own standard 3DGS PLY file. |
