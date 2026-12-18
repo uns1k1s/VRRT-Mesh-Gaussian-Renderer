@@ -1,0 +1,27 @@
+# Local build outputs and SDK copies
+/build/
+/out/
+/.vs/
+/_deps/
+/vrrt-sdk/
+/CMakeFiles/
+/CMakeCache.txt
+/CMakeUserPresets.json
+*.dxil
+*.pdb
+__pycache__/
+/assets/
+/uvs/
+*.rgba
+*.ply
+*.partial
+imgui.ini
+*.log
+*.zip
+
+# Generated from the pinned SDK inputs by tools/prepare.py
+/shaders/fast_taa.hlsl
+/shaders/vrrt/stbn.u8
+/shaders/vrrt/STBN-LICENSE.txt
+/shaders/vrrt/nrd/minimal/reblur.patch
+/shaders/vrrt/nrd/minimal/manifest.json

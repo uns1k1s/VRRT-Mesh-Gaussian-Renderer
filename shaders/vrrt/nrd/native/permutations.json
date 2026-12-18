@@ -1,0 +1,247 @@
+{
+  "permutations": [
+    {
+      "stage": "HitDistReconstruction",
+      "lobes": "DIFF",
+      "switch": "MODE_5X5",
+      "value": 0,
+      "file": "HitDistReconstruction-DIFF-0.dxil",
+      "input_count": 4,
+      "output_count": 1
+    },
+    {
+      "stage": "HitDistReconstruction",
+      "lobes": "DIFF",
+      "switch": "MODE_5X5",
+      "value": 1,
+      "file": "HitDistReconstruction-DIFF-1.dxil",
+      "input_count": 4,
+      "output_count": 1
+    },
+    {
+      "stage": "HitDistReconstruction",
+      "lobes": "SPEC",
+      "switch": "MODE_5X5",
+      "value": 0,
+      "file": "HitDistReconstruction-SPEC-0.dxil",
+      "input_count": 4,
+      "output_count": 1
+    },
+    {
+      "stage": "HitDistReconstruction",
+      "lobes": "SPEC",
+      "switch": "MODE_5X5",
+      "value": 1,
+      "file": "HitDistReconstruction-SPEC-1.dxil",
+      "input_count": 4,
+      "output_count": 1
+    },
+    {
+      "stage": "HitDistReconstruction",
+      "lobes": "BOTH",
+      "switch": "MODE_5X5",
+      "value": 0,
+      "file": "HitDistReconstruction-BOTH-0.dxil",
+      "input_count": 5,
+      "output_count": 2
+    },
+    {
+      "stage": "HitDistReconstruction",
+      "lobes": "BOTH",
+      "switch": "MODE_5X5",
+      "value": 1,
+      "file": "HitDistReconstruction-BOTH-1.dxil",
+      "input_count": 5,
+      "output_count": 2
+    },
+    {
+      "stage": "PrePass",
+      "lobes": "DIFF",
+      "switch": "",
+      "value": 0,
+      "file": "PrePass-DIFF.dxil",
+      "input_count": 4,
+      "output_count": 1
+    },
+    {
+      "stage": "PrePass",
+      "lobes": "SPEC",
+      "switch": "",
+      "value": 0,
+      "file": "PrePass-SPEC.dxil",
+      "input_count": 4,
+      "output_count": 2
+    },
+    {
+      "stage": "PrePass",
+      "lobes": "BOTH",
+      "switch": "",
+      "value": 0,
+      "file": "PrePass-BOTH.dxil",
+      "input_count": 5,
+      "output_count": 3
+    },
+    {
+      "stage": "TemporalAccumulation",
+      "lobes": "DIFF",
+      "switch": "",
+      "value": 0,
+      "file": "TemporalAccumulation-DIFF.dxil",
+      "input_count": 12,
+      "output_count": 4
+    },
+    {
+      "stage": "TemporalAccumulation",
+      "lobes": "SPEC",
+      "switch": "",
+      "value": 0,
+      "file": "TemporalAccumulation-SPEC.dxil",
+      "input_count": 14,
+      "output_count": 5
+    },
+    {
+      "stage": "TemporalAccumulation",
+      "lobes": "BOTH",
+      "switch": "",
+      "value": 0,
+      "file": "TemporalAccumulation-BOTH.dxil",
+      "input_count": 18,
+      "output_count": 7
+    },
+    {
+      "stage": "HistoryFix",
+      "lobes": "DIFF",
+      "switch": "",
+      "value": 0,
+      "file": "HistoryFix-DIFF.dxil",
+      "input_count": 6,
+      "output_count": 2
+    },
+    {
+      "stage": "HistoryFix",
+      "lobes": "SPEC",
+      "switch": "",
+      "value": 0,
+      "file": "HistoryFix-SPEC.dxil",
+      "input_count": 7,
+      "output_count": 2
+    },
+    {
+      "stage": "HistoryFix",
+      "lobes": "BOTH",
+      "switch": "",
+      "value": 0,
+      "file": "HistoryFix-BOTH.dxil",
+      "input_count": 9,
+      "output_count": 4
+    },
+    {
+      "stage": "Blur",
+      "lobes": "DIFF",
+      "switch": "",
+      "value": 0,
+      "file": "Blur-DIFF.dxil",
+      "input_count": 5,
+      "output_count": 2
+    },
+    {
+      "stage": "Blur",
+      "lobes": "SPEC",
+      "switch": "",
+      "value": 0,
+      "file": "Blur-SPEC.dxil",
+      "input_count": 5,
+      "output_count": 2
+    },
+    {
+      "stage": "Blur",
+      "lobes": "BOTH",
+      "switch": "",
+      "value": 0,
+      "file": "Blur-BOTH.dxil",
+      "input_count": 6,
+      "output_count": 3
+    },
+    {
+      "stage": "PostBlur",
+      "lobes": "DIFF",
+      "switch": "TEMPORAL_STABILIZATION",
+      "value": 0,
+      "file": "PostBlur-DIFF-0.dxil",
+      "input_count": 5,
+      "output_count": 4
+    },
+    {
+      "stage": "PostBlur",
+      "lobes": "DIFF",
+      "switch": "TEMPORAL_STABILIZATION",
+      "value": 1,
+      "file": "PostBlur-DIFF-1.dxil",
+      "input_count": 5,
+      "output_count": 2
+    },
+    {
+      "stage": "PostBlur",
+      "lobes": "SPEC",
+      "switch": "TEMPORAL_STABILIZATION",
+      "value": 0,
+      "file": "PostBlur-SPEC-0.dxil",
+      "input_count": 5,
+      "output_count": 4
+    },
+    {
+      "stage": "PostBlur",
+      "lobes": "SPEC",
+      "switch": "TEMPORAL_STABILIZATION",
+      "value": 1,
+      "file": "PostBlur-SPEC-1.dxil",
+      "input_count": 5,
+      "output_count": 2
+    },
+    {
+      "stage": "PostBlur",
+      "lobes": "BOTH",
+      "switch": "TEMPORAL_STABILIZATION",
+      "value": 0,
+      "file": "PostBlur-BOTH-0.dxil",
+      "input_count": 6,
+      "output_count": 6
+    },
+    {
+      "stage": "PostBlur",
+      "lobes": "BOTH",
+      "switch": "TEMPORAL_STABILIZATION",
+      "value": 1,
+      "file": "PostBlur-BOTH-1.dxil",
+      "input_count": 6,
+      "output_count": 3
+    },
+    {
+      "stage": "TemporalStabilization",
+      "lobes": "DIFF",
+      "switch": "",
+      "value": 0,
+      "file": "TemporalStabilization-DIFF.dxil",
+      "input_count": 7,
+      "output_count": 4
+    },
+    {
+      "stage": "TemporalStabilization",
+      "lobes": "SPEC",
+      "switch": "",
+      "value": 0,
+      "file": "TemporalStabilization-SPEC.dxil",
+      "input_count": 8,
+      "output_count": 4
+    },
+    {
+      "stage": "TemporalStabilization",
+      "lobes": "BOTH",
+      "switch": "",
+      "value": 0,
+      "file": "TemporalStabilization-BOTH.dxil",
+      "input_count": 10,
+      "output_count": 6
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "REBLUR_Common.hlsli": {
+    "before": "a85dd9d4456ac5eded4a5049e9688b87770ef7a38acf92fe220b386ea1b45128",
+    "after": "7c6245885643ab10e6b6188245c8561f6b8f5091ca563e50037149b6a31959d4",
+    "edits": [
+      [
+        9,
+        9,
+        "\n#include \"MissingState.hlsli\"\n"
+      ],
+      [
+        30,
+        31,
+        "    float3 t = Packing::UintToRgba( p & 0x3fffu, REBLUR_ACCUMSPEED_BITS, REBLUR_ACCUMSPEED_BITS, REBLUR_MATERIALID_BITS, 0 ).xyz;\n"
+      ],
+      [
+        65,
+        66,
+        "    float2 upstream = round(p * REBLUR_MAX_ACCUM_FRAME_NUM);\n    uint2 codes = MissingDataBytes(p);\n    return float2(codes.x == MissingSpatial ? 0.0 : upstream.x, codes.y == MissingSpatial ? 0.0 : upstream.y);\n"
+      ]
+    ]
+  },
+  "REBLUR_Common_SpatialFilter.hlsli": {
+    "before": "bae37bf84dbcefc3c0f9f009bf92d50a7c2a61d11ec6785fff3452ac3c12ae45",
+    "after": "2dc980dad9587c4c9ef4b2a35fe939fd4a3782acee27d1ebf3eda35f1574b5c5",
+    "edits": [
+      [
+        234,
+        234,
+        "        #if REBLUR_SPATIAL_PASS == REBLUR_PRE_PASS\n            if (gMissingCount[pos] == 0) w = 0.0;\n        #elif REBLUR_SPATIAL_LOBE == REBLUR_DIFF\n            if (MissingDataBytes(NRD_SURFACE(gIn_Data1,pos)).x == MissingUnknown) w = 0.0;\n        #else\n            if (MissingDataBytes(NRD_SURFACE(gIn_Data1,pos)).y == MissingUnknown) w = 0.0;\n        #endif\n"
+      ],
+      [
+        323,
+        323,
+        "    // An empty center has no radiance. Its value cannot become a source in the next pass.\n#if REBLUR_SPATIAL_PASS != REBLUR_PRE_PASS\n    #if REBLUR_SPATIAL_LOBE == REBLUR_DIFF\n        if (MissingDataBytes(NRD_SURFACE(gIn_Data1,pixelPos)).x == MissingUnknown) result = 0;\n    #else\n        if (MissingDataBytes(NRD_SURFACE(gIn_Data1,pixelPos)).y == MissingUnknown) result = 0;\n    #endif\n#endif\n"
+      ]
+    ]
+  },
+  "REBLUR_HistoryFix.cs.hlsl": {
+    "before": "86c3779f1a7adf50b0b87957933a8c7ff3d3b097f72ad9c3363f4c3806586a05",
+    "after": "3587e3bd0f68e66a314d226cb364f1bcecaaaba1b10ae61df46dd58752a58263",
+    "edits": [
+      [
+        29,
+        29,
+        "    uint2 sourceCode = MissingDataBytes(NRD_SURFACE(gIn_Data1,globalPos));\n"
+      ],
+      [
+        31,
+        32,
+        "        s_DiffLuma[ sharedPos.y ][ sharedPos.x ] = !IsInDenoisingRange( viewZ ) || sourceCode.x == MissingUnknown ? REBLUR_INVALID : diffFast;\n"
+      ],
+      [
+        36,
+        37,
+        "        s_SpecLuma[ sharedPos.y ][ sharedPos.x ] = !IsInDenoisingRange( viewZ ) || sourceCode.y == MissingUnknown ? REBLUR_INVALID : specFast;\n"
+      ],
+      [
+        58,
+        59,
+        "    float2 rawData = NRD_SURFACE(gIn_Data1,clampedPixelPos);\n    uint2 sourceCode = MissingDataBytes(rawData);\n    REBLUR_DATA1_TYPE frameNum = UnpackData1(rawData);\n"
+      ],
+      [
+        175,
+        175,
+        "                    w *= float(MissingDataBytes(NRD_SURFACE(gIn_Data1,pos)).x != MissingUnknown);\n"
+      ],
+      [
+        218,
+        219,
+        "        NRD_SURFACE( gOut_DiffFast, pixelPos ) = sourceCode.x == MissingUnknown ? 0.0 : diffFastCenter;\n"
+      ],
+      [
+        291,
+        292,
+        "        NRD_SURFACE( gOut_Diff, pixelPos ) = sourceCode.x == MissingUnknown ? 0.0 : diff;\n"
+      ],
+      [
+        378,
+        378,
+        "                    w *= float(MissingDataBytes(NRD_SURFACE(gIn_Data1,pos)).y != MissingUnknown);\n"
+      ],
+      [
+        423,
+        424,
+        "        NRD_SURFACE( gOut_SpecFast, pixelPos ) = sourceCode.y == MissingUnknown ? 0.0 : specFastCenter;\n"
+      ],
+      [
+        500,
+        501,
+        "        NRD_SURFACE( gOut_Spec, pixelPos ) = sourceCode.y == MissingUnknown ? 0.0 : spec;\n"
+      ]
+    ]
+  },
+  "REBLUR_HitDistReconstruction.cs.hlsl": {
+    "before": "37ac034753a9db4d25dd94282f11f6b320fe1d6364d9f2fae6f03fc4c7015ec1",
+    "after": "285f714833ce3f031645dbe50766f9cc23dc5b82782779766537b3415d032865",
+    "edits": [
+      [
+        49,
+        50,
+        "    s_HitDist_ViewZ[ sharedPos.y ][ sharedPos.x ] = float3( !IsInDenoisingRange( viewZ ) || gMissingCount[globalPos] == 0 ? 0.0 : hitDist, viewZ );\n"
+      ],
+      [
+        70,
+        70,
+        "\n    if (gMissingCount[pixelPos] == 0) {\n        #if NRD_HAS_DIFF\n            NRD_SURFACE(gOut_Diff,pixelPos) = 0;\n        #endif\n        #if NRD_HAS_SPEC\n            NRD_SURFACE(gOut_Spec,pixelPos) = 0;\n        #endif\n        return;\n    }\n"
+      ]
+    ]
+  },
+  "REBLUR_PostBlur.cs.hlsl": {
+    "before": "6e0a421a75f28a852aa120b59287d1e9f7271b9d255ee02063862355643660e3",
+    "after": "dc6a0ea7a078170c456b516e35db0e184b83e8d5bc8ea83e1d5dac69341ea2a0",
+    "edits": [
+      [
+        27,
+        28,
+        "    if( isSky != 0.0 ) {\n        #if M_STAGE == 6 || (M_STAGE == 5 && TEMPORAL_STABILIZATION == 0)\n            MissingClearPublic(pixelPos);\n        #endif\n"
+      ],
+      [
+        29,
+        29,
+        "    }\n"
+      ],
+      [
+        54,
+        55,
+        "    if( !IsInDenoisingRange( viewZ ) || any( pixelPos > gRectSizeMinusOne ) ) {\n        #if M_STAGE == 6 || (M_STAGE == 5 && TEMPORAL_STABILIZATION == 0)\n            MissingClearPublic(pixelPos);\n        #endif\n"
+      ],
+      [
+        56,
+        56,
+        "    }\n"
+      ],
+      [
+        80,
+        81,
+        "        NRD_SURFACE( gOut_InternalData, pixelPos ) = MissingWriteFinal(pixelPos,PackInternalData(data1.x,data1.y,materialID),NRD_SURFACE(gIn_Data1,pixelPos),data1);\n"
+      ]
+    ]
+  },
+  "REBLUR_PrePass.cs.hlsl": {
+    "before": "475982f5cb6e37edcb26aefff6112d472a045b4b5306744249cdf6332d01b7fa",
+    "after": "111ab15677af1716315865a579eb9743df7f60e510e8a72bbab6cd0a1a8c302d",
+    "edits": [
+      [
+        34,
+        34,
+        "\n    if (gMissingCount[pixelPos] == 0) {\n        #if NRD_HAS_DIFF\n            NRD_SURFACE(gOut_Diff,pixelPos) = 0;\n        #endif\n        #if NRD_HAS_SPEC\n            NRD_SURFACE(gOut_Spec,pixelPos) = 0;\n            NRD_SURFACE(gOut_SpecHitDistForTracking,pixelPos) = 0;\n        #endif\n        return;\n    }\n"
+      ]
+    ]
+  },
+  "REBLUR_TemporalAccumulation.cs.hlsl": {
+    "before": "978465802464de8f6be7066318be377dc36ceee2ccea172e4f44c7df32a6d0a9",
+    "after": "8e8dec69780f4ba60f18c401dd8bf42198f3c6c952e684f17b76cf50fe0d3d05",
+    "edits": [
+      [
+        21,
+        21,
+        "#include \"SparseDiffuse.hlsli\"\n"
+      ],
+      [
+        41,
+        42,
+        "    float material;\n    float3 N = NRD_FrontEnd_UnpackNormalAndRoughness( NRD_SURFACE( gIn_Normal_Roughness, globalPos ), material ).xyz;\n"
+      ],
+      [
+        65,
+        65,
+        "    #if NRD_HAS_DIFF\n        s_Observations[sharedPos.y][sharedPos.x] = float4(GetLuma(gRawDiffuse[globalPos]),\n            GetLuma(NRD_SURFACE(gIn_Diff,globalPos)),UnpackViewZ(NRD_SURFACE(gIn_ViewZ,globalPos)),\n            float(gMissingCount[globalPos] | (uint(material) << 5)));\n    #endif\n"
+      ],
+      [
+        291,
+        291,
+        "\n    #include \"MissingTemporal.hlsli\"\n    bool vmbUnsafeExterior = false;\n    // The normal observed path may resume from a sparse previous frame. The\n    // upstream joint SMB footprint uses only taps with real history for its active lobes.\n    smbOcclusion0 *= float3((smbInternalData0.yzw & MissingSignalBits) == 0);\n    smbOcclusion1 *= float3((smbInternalData1.xzw & MissingSignalBits) == 0);\n    smbOcclusion2 *= float3((smbInternalData2.xyw & MissingSignalBits) == 0);\n    smbOcclusion3 *= float3((smbInternalData3.xyz & MissingSignalBits) == 0);\n"
+      ],
+      [
+        556,
+        556,
+        "            vmbOcclusion *= float4((vmbInternalData & MissingSpecularBit) == 0);\n"
+      ],
+      [
+        590,
+        591,
+        "            vmbAllowCatRom = vmbAllowCatRom && smbAllowCatRom;\n            if (vmbAllowCatRom) {\n                float2 corner = vmbBilinearGatherUv - gResourceSizeInvPrev;\n                uint4 a = gPrev_InternalData.GatherRed(gNearestClamp,corner,int2(0,0)).wzxy;\n                uint4 b = gPrev_InternalData.GatherRed(gNearestClamp,corner,int2(2,0)).wzxy;\n                uint4 c = gPrev_InternalData.GatherRed(gNearestClamp,corner,int2(0,2)).wzxy;\n                uint4 d = gPrev_InternalData.GatherRed(gNearestClamp,corner,int2(2,2)).wzxy;\n                vmbUnsafeExterior = any((a.yzw | b.xzw | c.xyw | d.xyz) & MissingSpecularBit);\n                vmbAllowCatRom = !vmbUnsafeExterior;\n            } // helps to reduce over-sharpening in disoccluded areas\n"
+      ],
+      [
+        890,
+        891,
+        "        NRD_SURFACE( gOut_Data2, pixelPos ) = PackData2( fbits, curvature, virtualHistoryAmount, smbAllowCatRom && !vmbUnsafeExterior );\n"
+      ],
+      [
+        948,
+        948,
+        "        CheckDiffuseHistory(threadPos,viewZ,N,uint(materialID),diff,diffHistory,diffFastHistory,diffAccumSpeed);\n"
+      ]
+    ]
+  },
+  "REBLUR_TemporalStabilization.cs.hlsl": {
+    "before": "75e18e7db9505539a35e4d8523dcf8e43e9fe110810e7e12b5c4c464f27bb7e9",
+    "after": "e24225c9b3f0592aba8c8dc0c7dfd45db1f7d5d9336da46411d2da7a1c0c6567",
+    "edits": [
+      [
+        29,
+        29,
+        "    uint2 sourceCode = MissingDataBytes(NRD_SURFACE(gIn_Data1,globalPos));\n"
+      ],
+      [
+        31,
+        32,
+        "        s_DiffLuma[ sharedPos.y ][ sharedPos.x ] = !IsInDenoisingRange( viewZ ) || sourceCode.x == MissingUnknown ? REBLUR_INVALID : diffLuma;\n"
+      ],
+      [
+        36,
+        37,
+        "        s_SpecLuma[ sharedPos.y ][ sharedPos.x ] = !IsInDenoisingRange( viewZ ) || sourceCode.y == MissingUnknown ? REBLUR_INVALID : specLuma;\n"
+      ],
+      [
+        50,
+        51,
+        "    if( isSky != 0.0 || any( pixelPos > gRectSizeMinusOne ) ) {\n        #if M_STAGE == 6 || (M_STAGE == 5 && TEMPORAL_STABILIZATION == 0)\n            MissingClearPublic(pixelPos);\n        #endif\n"
+      ],
+      [
+        52,
+        52,
+        "    }\n"
+      ],
+      [
+        55,
+        56,
+        "    if( !IsInDenoisingRange( viewZ ) ) {\n        #if M_STAGE == 6 || (M_STAGE == 5 && TEMPORAL_STABILIZATION == 0)\n            MissingClearPublic(pixelPos);\n        #endif\n"
+      ],
+      [
+        57,
+        57,
+        "    }\n"
+      ],
+      [
+        94,
+        95,
+        "    float2 rawData = NRD_SURFACE(gIn_Data1,pixelPos);\n    uint2 sourceCode = MissingDataBytes(rawData);\n    REBLUR_DATA1_TYPE data1 = UnpackData1(rawData);\n"
+      ],
+      [
+        182,
+        184,
+        "        NRD_SURFACE( gOut_Diff, pixelPos ) = sourceCode.x == MissingUnknown ? 0.0 : diff;\n        NRD_SURFACE( gOut_DiffLumaStabilized, pixelPos ) = sourceCode.x == MissingUnknown ? 0.0 : diffLumaStabilized;\n"
+      ],
+      [
+        309,
+        311,
+        "        NRD_SURFACE( gOut_Spec, pixelPos ) = sourceCode.y == MissingUnknown ? 0.0 : spec;\n        NRD_SURFACE( gOut_SpecLumaStabilized, pixelPos ) = sourceCode.y == MissingUnknown ? 0.0 : specLumaStabilized;\n"
+      ],
+      [
+        316,
+        317,
+        "    NRD_SURFACE( gOut_InternalData, pixelPos ) = MissingWriteFinal(pixelPos,PackInternalData(data1.x,data1.y,materialID),NRD_SURFACE(gIn_Data1,pixelPos),data1);\n"
+      ]
+    ]
+  }
+}

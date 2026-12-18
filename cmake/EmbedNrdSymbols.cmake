@@ -1,0 +1,11 @@
+# Alter the build command in the isolated FetchContent checkout only.
+set(file "${CMAKE_CURRENT_SOURCE_DIR}/CMakeLists.txt")
+file(READ "${file}" source)
+if(source MATCHES "-p DXIL --embedPDB --compiler")
+    return()
+endif()
+if(NOT source MATCHES "-p DXIL --compiler")
+    message(FATAL_ERROR "Unexpected ShaderMake command in NRD 4.18.0")
+endif()
+string(REPLACE "-p DXIL --compiler" "-p DXIL --embedPDB --compiler" source "${source}")
+file(WRITE "${file}" "${source}")

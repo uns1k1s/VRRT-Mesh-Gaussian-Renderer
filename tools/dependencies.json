@@ -1,0 +1,90 @@
+{
+  "headers": {
+    "url": "https://codeload.github.com/microsoft/DirectX-Headers/zip/6064ae312901a77e8700e84a2341470d050fcbca",
+    "sha256": "c61b861cb344180d4cefc96ea68d9556fa22d125d64e1d5d743c829f9f7ca039"
+  },
+  "math": {
+    "url": "https://codeload.github.com/microsoft/DirectXMath/zip/5618277fa077ab65c60bb677c0275bbccd95914d",
+    "sha256": "03dfe75a4dd9986638be620e59d8748c05c02d09a4307d55b758071ea26f3fcb"
+  },
+  "imgui": {
+    "url": "https://codeload.github.com/ocornut/imgui/zip/f1cc2ae15e53a861a874c3034aae6798fde194ab",
+    "sha256": "008e1f3398e1c6e4d317ae4a05d2dec597bd360f4f3717b1d96e9edb66dba34f"
+  },
+  "gizmo": {
+    "url": "https://codeload.github.com/CedricGuillemet/ImGuizmo/zip/105e4fde45e4e74aae8973d98750820ef7aca7e2",
+    "sha256": "754fca4e8c66c5a255f953239b5181385228923f646d1a39bdca5ba18acc7cfd"
+  },
+  "sharc": {
+    "url": "https://codeload.github.com/NVIDIA-RTX/SHARC/zip/4e21b585c33c83d723ca9a1e11bbb1090d145793",
+    "sha256": "2fce446623df71f6cb6217da300422a0b4cfb7d7dca92d8111708dc030d60b4c"
+  },
+  "stbn": {
+    "url": "https://codeload.github.com/NVIDIA-RTX/STBN/zip/48b2839e4d8b7f0202ac72c6b0ae720d235a5b8b",
+    "sha256": "9b6760eeecef68aa20ef5b7e738278d345a546aade883842c1e554c8184eed1c"
+  },
+  "sample": {
+    "url": "https://codeload.github.com/NVIDIA-RTX/NRD-Sample/zip/324fd9acc6cb30228c58976d19dafb33e1ab8274",
+    "sha256": "0b8b69da5d54b3d4deb8451a085cb17b600d546f27b08edc4274b3dafedf7bf0"
+  },
+  "omm": {
+    "url": "https://codeload.github.com/NVIDIAGameWorks/Opacity-MicroMap-SDK/zip/fc55a508ed9786ccaa21d99877142d47504ac994",
+    "sha256": "b4f3c470fd373dc4ff2124008dc209435e675cac2958471d4d27eed6554700b7"
+  },
+  "ShaderMake": {
+    "url": "https://codeload.github.com/NVIDIA-RTX/ShaderMake/zip/757594f0539314467f74950c8d898e815ecbd383",
+    "sha256": "88fc8bb4f1cef703f93a99c00f21c9aad17c1451a5c7c5d65e63a4f6abe7d72c"
+  },
+  "glm": {
+    "url": "https://codeload.github.com/g-truc/glm/zip/2d4c4b4dd31fde06cfffad7915c2b3006402322f",
+    "sha256": "a9a12e94f456c1c6343ffe59e16b811f654db7bba86be7aabaed04deb3968517"
+  },
+  "lz4": {
+    "url": "https://codeload.github.com/lz4/lz4/zip/ec86e3da5d5be185875ea44988b9373ff50bb98d",
+    "sha256": "f198c8a0e68e131d84938668c74cfc9f416388ac4f0844b03f2a2d0b5ffbec45"
+  },
+  "stb": {
+    "url": "https://codeload.github.com/nothings/stb/zip/fede005abaf93d9d7f3a679d1999b2db341b360f",
+    "sha256": "8acb0193e3f2e8a8e7dd05ab5d5e27db3625123ca45d4db6b51c7fbe55bc7130"
+  },
+  "xxHash": {
+    "url": "https://codeload.github.com/Cyan4973/xxHash/zip/c961fbe61ad1ee1e430b9c304735a0534fda1c6d",
+    "sha256": "f0c173d40dc7e4933603b5eaf8861aa722191e0efa17aa597c986771ae09dac2"
+  },
+  "Agility": {
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.direct3d.d3d12/1.620.1/microsoft.direct3d.d3d12.1.620.1.nupkg",
+    "sha256": "a8a494c3e5f687d9be0a465ec8248da70781ab689d888db8806b600422722be6"
+  },
+  "DXC": {
+    "url": "https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.9.2609/dxc_2026_09_29.zip",
+    "sha256": "ad31b1fc8443175d204f77a611fdb3ef2ec42759bdc2f1167368de24a4a7e7f1"
+  },
+  "nri": {
+    "url": "https://codeload.github.com/NVIDIA-RTX/NRI/zip/46c93d79f97c6def986d1ad655165482fbd566a7",
+    "sha256": "866289fc5c874f3a545e700123ba6bd3eca3c7dea72ce252f50e9186204ffb97"
+  },
+  "mathlib": {
+    "url": "https://codeload.github.com/NVIDIA-RTX/MathLib/zip/aa432ad9a80691eb8c3ec4d576bbad5ac100fdc8",
+    "sha256": "e25e0689809446ddb460189c2a06f299ce63bcec2bdd8efc06b1145344402918"
+  },
+  "nrd_shadermake": {
+    "url": "https://codeload.github.com/NVIDIA-RTX/ShaderMake/zip/3f01623a76b092ac127d2debd79a672f55d77665",
+    "sha256": "becdd4593f09f42b191c3a9579569d6497869ad624fdb0275f7708508bfcadd7"
+  },
+  "nvtx": {
+    "url": "https://codeload.github.com/NVIDIA/NVTX/zip/refs/tags/v3.6.0",
+    "sha256": "f1616d53ee9db96f2f38e664916a3444478b3b761ff3fb161be84cd6ac7989f9"
+  },
+  "amdags": {
+    "url": "https://codeload.github.com/GPUOpen-LibrariesAndSDKs/AGS_SDK/zip/refs/tags/v6.3.1",
+    "sha256": "46d5390997144516a919f63925c4584e2160305e81ee6fb3007149b7926daa75"
+  },
+  "nvapi": {
+    "url": "https://codeload.github.com/NVIDIA/nvapi/zip/70d337db9186e968eab622f7e786de7e437faf3d",
+    "sha256": "fa979b5d8d5115a106a24d331806c9b0a573035043fec441a6579ccfc2b5669b"
+  },
+  "d3d12ma": {
+    "url": "https://codeload.github.com/GPUOpen-LibrariesAndSDKs/D3D12MemoryAllocator/zip/1753823e86d274ae1a2a55e6b9f9d206c3c30945",
+    "sha256": "74e6f424b48ca34e992cf6c9907a6229710ab2536f50b1dd5825f67bda18a681"
+  }
+}

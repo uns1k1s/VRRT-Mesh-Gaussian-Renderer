@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.u8 binary
+*.dxil binary
+*.patch -text
+src/tinygltf/** -text linguist-vendored
+src/stb_image.h -text linguist-vendored
+shaders/vendor/** -text linguist-vendored
+shaders/vrrt/nrd/*/manifest.json -text linguist-generated
+*.inc -text
+*.glb binary
+*.mp4 binary
+*.png binary
+*.hdr binary

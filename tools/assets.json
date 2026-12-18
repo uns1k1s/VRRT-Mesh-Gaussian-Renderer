@@ -1,0 +1,160 @@
+{
+  "version": "scenes-v1",
+  "packages": {
+    "demo": {
+      "sha256": "ff520967387f7eb299b1248dbcddaaf3222039f6894f3a584c4722bea8d2ad66",
+      "files": [
+        {
+          "path": "assets/MaterialRefGS/teapot.glb",
+          "bytes": 22645176,
+          "sha256": "083f8088a740bdc2daea471dedb3e90c67147ea2257a62ef15d4764434b762ff",
+          "splats": 108581,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/angel.glb",
+          "bytes": 19344892,
+          "sha256": "12ecdce97116c05c6d36bd5943d9232d022112141558cea353884385c207270d",
+          "splats": 84424,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "uvs/kloofendal_1k.hdr",
+          "bytes": 1435119,
+          "sha256": "fd94c84997b8a3c353b62c2125a9b44e19509956986a126e472684432a02d798"
+        }
+      ]
+    },
+    "garden": {
+      "sha256": "53fab0f8fc2cb222620ec599cc65555e1b0af7a49246f6faa99d4886751eeb98",
+      "files": [
+        {
+          "path": "assets/MaterialRefGS/gardenspheres.glb",
+          "bytes": 127834824,
+          "sha256": "045cd02022fde6c8d010c3832c2f69aecfad226f21ba157bcda46e3c71d2a207",
+          "splats": 1420054,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/car.glb",
+          "bytes": 24124276,
+          "sha256": "716a747f41b2c5385eac3a2767b68e404551e2142aa974871f38fbf23f75a49d",
+          "splats": 93134,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/coffee.glb",
+          "bytes": 17336220,
+          "sha256": "469c5692576c51483093ce902ac4a1968aa3064095a5f8111a4873980c296d9c",
+          "splats": 36801,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/tbell.glb",
+          "bytes": 18881416,
+          "sha256": "d38c37cb755af5bde58e302ebf35890243dd093514156b06e77255b3c831de4c",
+          "splats": 88848,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/cat.glb",
+          "bytes": 18669200,
+          "sha256": "89ca68996efa3ce970c3c3424177c9ca585816d0909edafe604cfd02f3abd197",
+          "splats": 41731,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/ball.glb",
+          "bytes": 13883628,
+          "sha256": "3bfe12820c5f00ac46cee46a48dd4039cf187dba190f4c8bcb973139401d05ff",
+          "splats": 41978,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/bell.glb",
+          "bytes": 17235220,
+          "sha256": "26823bc393aa9fcad5b10ea65b6b3601cdb450a544208cad2c5980d87c4b5a32",
+          "splats": 68202,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/horse.glb",
+          "bytes": 25787168,
+          "sha256": "a635b162cc63bfa32fda61a2933e5a8c2aef3d7915f6ca5261f8718ea8582391",
+          "splats": 151211,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/potion.glb",
+          "bytes": 20266916,
+          "sha256": "ee8bb4317220c3a660799f182a2f3b43ad0289bccbddea4c4b34c57f6609d293",
+          "splats": 63957,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/toaster.glb",
+          "bytes": 19538236,
+          "sha256": "743bca66d6d8401cb39c80344d948a8e939237b23e44b1e91275195a1b470dd5",
+          "splats": 90101,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/luyu.glb",
+          "bytes": 23969380,
+          "sha256": "415986d217a7079b8dd939f497df087b8522a22c4880cb31701796eac74e7a8e",
+          "splats": 109548,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        },
+        {
+          "path": "assets/MaterialRefGS/helmet.glb",
+          "bytes": 17082388,
+          "sha256": "9641edb56ee8a4d4bb695d71b91e8e75af31d148c832bb5e3a0934e3eb075d3d",
+          "splats": 31893,
+          "format": "MGS2",
+          "meshes": 1,
+          "materials": 1,
+          "images": 2
+        }
+      ]
+    }
+  }
+}
