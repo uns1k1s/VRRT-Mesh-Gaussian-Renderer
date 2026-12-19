@@ -1,6 +1,5 @@
 #include "app/Application.h"
 #include "examples/DemoScene.h"
-#include "examples/HybridDemo.h"
 #include "examples/SplatScene.h"
 #include "examples/FastVrrtGraph.h"
 
@@ -9,8 +8,6 @@ try
 {
     GraphicsSession graphics;
     auto options = LaunchOptions::Parse(argc, argv);
-    HybridDemo hybrid{"hybrid-demo"};
-    HybridDemo alternate{"hybrid-demo-b"};
     SplatScene splats{options.ply};
     DemoScene demo;
     preset::BistroExteriorScene exterior;
@@ -48,8 +45,6 @@ try
 
     const bool hasPly = !options.ply.empty();
     Application app{graphics, std::move(options)};
-    app.RegisterScene(hybrid);
-    app.RegisterScene(alternate);
     if (hasPly)
         app.RegisterScene(splats);
     app.RegisterScene(demo);

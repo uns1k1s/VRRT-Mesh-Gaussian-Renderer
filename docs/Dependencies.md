@@ -18,7 +18,7 @@ Follow the [quick start](../README.md#quick-start) for the default build. Run th
 
 Run [`build.bat`](../build.bat) from the repository root. On a fresh checkout it prepares the SDK in `out/sdk`, configures the x64 project and builds `out/Release/FastVRRT.exe`. It reuses the SDK selected in the CMake cache on later builds. To use your own [complete SDK](#sdk-layout), set `FASTVRRT_SDK` to its absolute path before the first build.
 
-The executable opens the procedural mesh demo when the optional scene files are absent. To reproduce the cover, extract [`demo.zip`](https://github.com/uns1k1s/VRRT-MESH-GAUSSIAN-Renderer/releases/download/scenes-v1/demo.zip) at the repository root so that `assets` and `uvs` sit beside `build.bat`.
+The executable opens the procedural mesh demo by default. To run Hybrid Garden, install both [scene packages](#scene-files) and launch with `--scene hybrid-garden`.
 
 ## Dependency preparation
 
@@ -124,8 +124,7 @@ The default destination is the repository root. `--assets` or `FASTVRRT_ASSETS` 
 
 | Scene | Files relative to the asset root |
 | --- | --- |
-| Hybrid Demo | `assets/MaterialRefGS/{angel,teapot}.glb` and `uvs/kloofendal_1k.hdr` |
-| Hybrid Garden | The demo files plus `assets/MaterialRefGS/gardenspheres.glb` and the remaining models in [Scenes.h](../src/examples/Scenes.h) |
+| Hybrid Garden | `demo.zip` provides `assets/MaterialRefGS/{angel,teapot}.glb` and `uvs/kloofendal_1k.hdr`. `garden.zip` provides `assets/MaterialRefGS/gardenspheres.glb` and the remaining models in [Scenes.h](../src/examples/Scenes.h). |
 | Bistro Exterior | `assets/Bistro_v5_2/{BistroExterior.gltf,exterior-native.hdr}` |
 | Bistro Interior and Bistro Angel | `assets/Bistro_v5_2/{BistroInterior.gltf,interior-black.hdr}`. Bistro Angel also needs `assets/MaterialRefGS/angel.glb`. |
 | Moving Panel | `assets/intel-sponza/NewSponza_Main_glTF_003.gltf` and `uvs/kloofendal_1k.hdr` |
@@ -138,7 +137,7 @@ Use `--replay SCENE WIDTHxHEIGHT OUTPUT` to select a scene, native client size a
 
 ```powershell
 .\out\Release\FastVRRT.exe --replay moving-panel 2560x1440 out\timing --warmup 64 --frames 160 --timing-only
-.\out\Release\FastVRRT.exe --replay hybrid-demo 2560x1440 out\still --motion static --warmup 120 --frames 3 --spp-capture 2 --capture-all
+.\out\Release\FastVRRT.exe --replay demo 2560x1440 out\still --motion static --warmup 120 --frames 3 --spp-capture 2 --capture-all
 ```
 
 - `--timing-only` skips the per-frame allocation readback. It conflicts with `--rgba`, `--count-sidecar`, `--spp-capture` and `--capture-all`. The parser checks these combinations before opening recording files or pipes.

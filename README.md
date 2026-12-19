@@ -2,7 +2,7 @@
 
 A DirectX 12 renderer with Variable Rate Ray Tracing (VRRT) for triangle meshes and hybrid scenes with relightable Gaussians, plus a standalone 3D Gaussian Splatting viewer.
 
-![Hybrid Demo with a Gaussian angel and teapot, a mesh cube and three reflective panels](docs/media/cover.png)
+![A Gaussian angel and teapot, a mesh cube and three reflective panels](docs/media/cover.png)
 
 ## Quick start
 
@@ -13,7 +13,7 @@ On **Windows x64** with a DXR-capable GPU, [set up the build tools](docs/Depende
 .\out\Release\FastVRRT.exe
 ```
 
-The built-in mesh demo runs without scene downloads. To load the cover scene, extract [demo.zip](https://github.com/uns1k1s/VRRT-Mesh-Gaussian-Renderer/releases/download/scenes-v1/demo.zip) into the project folder and launch again.
+The built-in mesh demo runs without scene downloads. The cover is a still image. For a playable hybrid scene, see [Hybrid Garden](#assets).
 
 **Controls** · WASD to move · Space / Ctrl to rise or descend · Shift to move faster · Tab for the panel · F2 for the editor
 
@@ -89,9 +89,8 @@ https://github.com/user-attachments/assets/854230ce-0a4c-45ee-899b-078d702485ac
 | Scene | Inputs |
 | --- | --- |
 | `demo` | Generated mesh geometry. |
-| `hybrid-demo`, `hybrid-demo-b` | `demo.zip` supplies the angel, teapot and `uvs/kloofendal_1k.hdr`. The second layout uses the same files. |
-| `hybrid-garden` | Extract `demo.zip` and [garden.zip](https://github.com/uns1k1s/VRRT-Mesh-Gaussian-Renderer/releases/download/scenes-v1/garden.zip) into the project folder. The garden and its 13 props contain 2,430,463 Gaussians across 14 GLBs. |
-| `bistro-exterior`, `bistro-interior`, `bistro-angel` | Separate prepared Bistro scene files. The Angel variant also uses `angel.glb` from the demo. |
+| `hybrid-garden` | Extract [demo.zip](https://github.com/uns1k1s/VRRT-Mesh-Gaussian-Renderer/releases/download/scenes-v1/demo.zip) and [garden.zip](https://github.com/uns1k1s/VRRT-Mesh-Gaussian-Renderer/releases/download/scenes-v1/garden.zip) into the project folder. The garden and its 13 props contain 2,430,463 Gaussians across 14 GLBs. |
+| `bistro-exterior`, `bistro-interior`, `bistro-angel` | Separate prepared Bistro scene files. The Angel variant also uses `angel.glb` from `demo.zip`. |
 | `moving-panel` | Separate prepared Intel New Sponza scene and environment. |
 | `truck` | Your own standard 3DGS PLY file. |
 
@@ -110,7 +109,7 @@ The [build guide](docs/Dependencies.md) covers Windows prerequisites, SDK setup,
 ## Known limitations
 
 - Standard 3DGS displays the appearance stored in the point cloud. The relighting examples use material Gaussians with ray proxies.
-- The Bistro and Sponza recordings use prepared scenes. The source tree includes their scene definitions. The two downloadable packages cover Hybrid Demo and Hybrid Garden.
+- The Bistro and Sponza recordings use prepared scenes. The source tree includes their scene definitions. The two downloadable packages provide the assets for Hybrid Garden.
 
 ## References and licensing
 
