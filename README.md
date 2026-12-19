@@ -88,7 +88,6 @@ https://github.com/user-attachments/assets/854230ce-0a4c-45ee-899b-078d702485ac
 
 | Scene | Inputs |
 | --- | --- |
-| `demo` | Generated mesh geometry. |
 | `hybrid-garden` | Extract [demo.zip](https://github.com/uns1k1s/VRRT-Mesh-Gaussian-Renderer/releases/download/scenes-v1/demo.zip) and [garden.zip](https://github.com/uns1k1s/VRRT-Mesh-Gaussian-Renderer/releases/download/scenes-v1/garden.zip) into the project folder. The garden and its 13 props contain 2,430,463 Gaussians across 14 GLBs. |
 | `bistro-exterior`, `bistro-interior`, `bistro-angel` | Separate prepared Bistro scene files. The Angel variant also uses `angel.glb` from `demo.zip`. |
 | `moving-panel` | Separate prepared Intel New Sponza scene and environment. |
